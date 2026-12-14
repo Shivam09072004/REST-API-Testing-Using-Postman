@@ -1,0 +1,12 @@
+Test Case ID,Method,Scenario,Type,Request / Test Data,Expected Result,Execution Notes,Status,Actual Result,Defect ID,Tester,Execution Date,Evidence Link
+GET-001,GET,Read valid query parameters,Positive,GET /get?category=books&page=1,200; JSON content type; args contain category=books and page=1,Runnable with Echo collection,Not Run,,,,,
+POST-001,POST,Submit valid JSON payload,Positive,POST /post with name and quantity,200; response JSON echoes name and quantity,Runnable with Echo collection,Not Run,,,,,
+PUT-001,PUT,Submit update payload,Positive,PUT /put with id and updated fields,200; response echoes id and updated fields,Runnable with Echo collection,Not Run,,,,,
+DELETE-001,DELETE,Send resource identifier,Positive,DELETE /delete?itemId=demo-item-100,200; response echoes itemId; Echo does not persist deletion,Runnable with Echo collection,Not Run,,,,,
+NEG-001,GET,Send invalid identifier,Negative,Request resource with known-invalid ID,"Target API returns documented not-found/validation response, commonly 404",Echo demo checks sent value only,Not Run,,,,,
+NEG-002,POST,Omit required field,Negative,POST JSON without required field,"Target API returns documented validation response, commonly 400 or 422",Echo demo checks payload reflection only,Not Run,,,,,
+NEG-003,POST,Submit malformed field value,Negative,POST invalid format or out-of-range value,Target API rejects input with documented status and useful error body,Target API-specific,Not Run,,,,,
+NEG-004,POST,Send malformed JSON,Negative,Send syntactically invalid JSON,Documented client error; resource is not created,Target API-specific,Not Run,,,,,
+NEG-005,GET,Request unknown resource path,Negative,GET a route not defined by API,404 or documented route error; body follows API contract,Target API-specific,Not Run,,,,,
+NEG-006,GET,Call protected endpoint without credentials,Negative,Omit or invalidate authentication,401 or 403 as documented; protected data is not returned,Target API-specific,Not Run,,,,,
+NEG-007,PUT/DELETE,Update or delete nonexistent ID,Negative,Use an ID confirmed not to exist,Documented not-found/validation response; no unrelated changes,Target API-specific,Not Run,,,,,

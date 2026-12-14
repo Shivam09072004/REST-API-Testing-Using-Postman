@@ -1,0 +1,315 @@
+{
+  "info": {
+    "_postman_id": "8bba35f8-3dfc-4db2-a215-3c998c687b61",
+    "name": "REST API Testing - Postman Echo",
+    "description": "Runnable REST method and response assertion examples using public Postman Echo. Echo reflects request data; it does not implement business validation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://postman-echo.com",
+      "type": "string"
+    },
+    {
+      "key": "itemId",
+      "value": "demo-item-100",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET | Read query parameters",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/get?category=books&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "get"
+          ],
+          "query": [
+            {
+              "key": "category",
+              "value": "books"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        },
+        "description": "GET-001 | Checks status, JSON type, and returned query fields."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns JSON content type', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });",
+              "const body = pm.response.json();",
+              "pm.test('echoes expected query fields', function () {",
+              "  pm.expect(body.args.category).to.eql('books');",
+              "  pm.expect(body.args.page).to.eql('1');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "POST | Create JSON payload",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/post",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "POST-001 | Checks status and echoed JSON fields.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sample item\",\n  \"quantity\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('echoes submitted JSON fields', function () {",
+              "  pm.expect(body.json.name).to.eql('Sample item');",
+              "  pm.expect(body.json.quantity).to.eql(2);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "PUT | Update JSON payload",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/put",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "put"
+          ]
+        },
+        "description": "PUT-001 | Checks status and echoed JSON fields.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"demo-item-100\",\n  \"name\": \"Updated item\",\n  \"quantity\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('echoes updated JSON fields', function () {",
+              "  pm.expect(body.json.id).to.eql('demo-item-100');",
+              "  pm.expect(body.json.name).to.eql('Updated item');",
+              "  pm.expect(body.json.quantity).to.eql(3);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "DELETE | Send item identifier",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/delete?itemId={{itemId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "delete"
+          ],
+          "query": [
+            {
+              "key": "itemId",
+              "value": "{{itemId}}"
+            }
+          ]
+        },
+        "description": "DELETE-001 | Checks status and identifier transmission; Echo does not delete a real record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('echoes requested item identifier', function () {",
+              "  pm.expect(body.args.itemId).to.eql(pm.collectionVariables.get('itemId'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "NEGATIVE DEMO | Invalid identifier reflection",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/get?itemId=invalid-id",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "get"
+          ],
+          "query": [
+            {
+              "key": "itemId",
+              "value": "invalid-id"
+            }
+          ]
+        },
+        "description": "NEG-001 | Echo returns the query unchanged; does not verify API-specific 404 validation."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Echo returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('invalid identifier was sent', function () { pm.expect(body.args.itemId).to.eql('invalid-id'); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "NEGATIVE DEMO | Missing field reflection",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/post",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "NEG-002 | Echo reflects payload but does not reject missing business fields.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Echo returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test('payload is reflected without omitted name field', function () {",
+              "  pm.expect(body.json.quantity).to.eql(2);",
+              "  pm.expect(body.json).not.to.have.property('name');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}
